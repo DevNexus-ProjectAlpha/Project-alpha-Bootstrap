@@ -2067,3 +2067,9 @@ body,
 @media (max-width: 767.98px) {
   .alpha-teacher-modal { width: 100%; min-height: 0; }
 }
+
+/* SEO/acessibilidade: os títulos de seção da home viraram <h2> (a página
+   deve ter um único <h1>). No desktop o <h1> media 60px; mantém o tamanho.  */
+@media (min-width: 1200px) {
+  .section-title h2.title { font-size: 60px; }
+}
