@@ -2047,3 +2047,23 @@ body,
   font-size: 0.85rem;
 }
 #planos .package-box .equivalente strong { color: var(--alpha-green); font-weight: 600; }
+
+/* Detalhes dos professores: painel mais largo e textos maiores para leitura */
+.alpha-teacher-modal { width: 320px; height: auto; min-height: 100%; }
+.alpha-teacher-modal-inner { justify-content: flex-start; gap: 14px; padding: 22px 22px 20px; overflow: visible; }
+.alpha-teacher-modal-head { padding-right: 34px; padding-bottom: 12px; border-bottom: 1px solid var(--alpha-line); }
+.alpha-teacher-modal-name { font-family: var(--alpha-font-display); font-weight: 400; font-size: 1.7rem; letter-spacing: 0.03em; line-height: 1.05; margin-bottom: 6px; }
+.alpha-teacher-modal-role { font-size: 0.9rem; line-height: 1.4; color: var(--alpha-text-soft); margin: 0; }
+.alpha-teacher-modal-body { display: flex; flex-direction: column; gap: 14px; }
+.alpha-teacher-modal-bio { font-size: 0.97rem; line-height: 1.6; color: #e6e6e6; margin: 0; }
+.alpha-teacher-modal-group { margin: 0; }
+.alpha-teacher-modal-group .group-title { font-size: 0.78rem; gap: 7px; margin-bottom: 8px; color: var(--alpha-text-soft); }
+.alpha-teacher-modal-group .group-desc { font-size: 0.97rem; font-weight: 600; }
+.alpha-teacher-chips { gap: 6px; }
+.alpha-teacher-chips .chip { font-size: 0.85rem; padding: 4px 11px; border-radius: 999px; color: var(--alpha-white); }
+.alpha-teacher-modal-close { width: 32px; height: 32px; top: 16px; right: 16px; font-size: 1.3rem; }
+.alpha-teacher-modal-close:focus-visible { outline: 2px solid var(--alpha-white); outline-offset: 2px; }
+.alpha-teacher-action { font-size: 0.82rem; padding: 6px 14px; }
+@media (max-width: 767.98px) {
+  .alpha-teacher-modal { width: 100%; min-height: 0; }
+}
