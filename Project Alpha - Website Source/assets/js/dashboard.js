@@ -324,13 +324,47 @@ function buscarPorId(id) {
     return null;
 }
 
+// abre o modal de confirmação e guarda o que fazer se o usuário confirmar
+var acaoConfirmada = null;
+
+function confirmarExclusao(mensagem, acao) {
+    document.querySelector('#textoConfirmar').innerHTML = mensagem;
+    acaoConfirmada = acao;
+    bootstrap.Modal.getOrCreateInstance(document.querySelector('#modalConfirmar')).show();
+}
+
+function executarExclusao() {
+    bootstrap.Modal.getOrCreateInstance(document.querySelector('#modalConfirmar')).hide();
+    if (acaoConfirmada != null)
+        acaoConfirmada();
+    acaoConfirmada = null;
+}
+
+// mensagem ao lado do botão "Excluir selecionados", some sozinha depois de alguns segundos
+var tempoAviso = null;
+
+function mostrarAvisoExcluir() {
+    let aviso = document.querySelector('#avisoExcluir');
+    aviso.classList.remove('d-none');
+    clearTimeout(tempoAviso);
+    tempoAviso = setTimeout(esconderAvisoExcluir, 4000);
+}
+
+function esconderAvisoExcluir() {
+    document.querySelector('#avisoExcluir').classList.add('d-none');
+}
+
 function delAvaliacao(idDel) {
     let av = buscarPorId(idDel);
     if (av == null) return;
 
-    if (!confirm(`Excluir a avaliação de ${av.aluno} (${formatarData(av.data)} às ${av.hora})?`))
-        return;
+    confirmarExclusao(`Excluir a avaliação de <strong>${av.aluno}</strong> (${formatarData(av.data)} às ${av.hora})?`, function () {
+        removerAvaliacao(av);
+    });
+}
 
+function removerAvaliacao(av) {
+    let idDel = av.id;
     removerDoVetor([idDel]);
     registrarHistorico('badge-del', 'Exclusão', 'Avaliação excluída.',
         `O agendamento de <strong>${av.aluno}</strong> para <strong>${formatarData(av.data)} às ${av.hora}</strong> foi removido.`);
@@ -353,14 +387,19 @@ function excluirSelecionados() {
     let listaCK = document.querySelectorAll('#tb-body [data-id]:checked');
 
     if (listaCK.length == 0) {
-        alert('Não há avaliações selecionadas para serem excluídas!!');
+        mostrarAvisoExcluir();
         return;
     }
+    esconderAvisoExcluir();
 
     let qtd = listaCK.length;
-    if (!confirm(`Excluir ${qtd} ${qtd == 1 ? 'avaliação selecionada' : 'avaliações selecionadas'}?`))
-        return;
+    confirmarExclusao(`Excluir <strong>${qtd}</strong> ${qtd == 1 ? 'avaliação selecionada' : 'avaliações selecionadas'}?`, function () {
+        removerSelecionados(listaCK);
+    });
+}
 
+function removerSelecionados(listaCK) {
+    let qtd = listaCK.length;
     // guarda os ids e os nomes antes de apagar
     let ids = [];
     let nomes = [];
@@ -1217,6 +1256,10 @@ function iniciarDashboard() {
     // tabela
     document.querySelector('#ckTodos').addEventListener('click', selecionaTodos, false);
     document.querySelector('#btnExcluirSelecionados').addEventListener('click', excluirSelecionados, false);
+    document.querySelector('#btnConfirmarExclusao').addEventListener('click', executarExclusao, false);
+    // ao marcar alguma avaliação, a mensagem de "selecione ao menos uma" some
+    document.querySelector('#tb-body').addEventListener('change', esconderAvisoExcluir, false);
+    document.querySelector('#ckTodos').addEventListener('change', esconderAvisoExcluir, false);
     document.querySelector('#paginacao').addEventListener('click', irParaPagina, false);
     document.querySelector('#paginacaoHistorico').addEventListener('click', irParaPaginaHistorico, false);
 

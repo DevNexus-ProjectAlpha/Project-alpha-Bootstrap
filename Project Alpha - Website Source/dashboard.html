@@ -984,6 +984,9 @@
                           <button class="btn btn-sm btn-dark-soft text-nowrap" type="button" id="btnExcluirSelecionados">
                             <i class="fa-solid fa-trash me-1"></i> Excluir selecionados
                           </button>
+                          <div class="small text-danger d-none" id="avisoExcluir" role="alert">
+                            <i class="fa-solid fa-circle-exclamation me-1"></i> Selecione ao menos uma avaliação para excluir.
+                          </div>
                           <div class="small text-body-secondary" id="infoPaginacao">
                             Página <strong class="text-body">1</strong> de <strong class="text-body">1</strong>
                           </div>
@@ -1121,6 +1124,31 @@
         </div>
       </div>
 
+    </div>
+  </div>
+
+
+  <!-- Confirmação de exclusão, no lugar do confirm() do navegador (função confirmarExclusao() em assets/js/dashboard.js) -->
+  <div class="modal fade" id="modalConfirmar" tabindex="-1" aria-labelledby="tituloModalConfirmar" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="tituloModalConfirmar">
+            <i class="fa-solid fa-trash me-2 text-danger"></i>Confirmar exclusão
+          </h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fechar"></button>
+        </div>
+        <div class="modal-body">
+          <p class="mb-1" id="textoConfirmar"></p>
+          <p class="small text-body-secondary mb-0">Essa ação não pode ser desfeita.</p>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancelar</button>
+          <button type="button" class="btn btn-danger" id="btnConfirmarExclusao">
+            <i class="fa-solid fa-trash me-1"></i> Excluir
+          </button>
+        </div>
+      </div>
     </div>
   </div>
 
