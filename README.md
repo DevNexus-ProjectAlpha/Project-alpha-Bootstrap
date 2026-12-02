@@ -85,14 +85,19 @@ Projeto desenvolvido na disciplina **Projeto Integrador de Disciplinas II**, do 
 - Escolha de pacote, aulas adicionais, Alpha Pass e período (mensal, trimestral, semestral ou anual), com resumo do valor total
 - **Pagamento simulado** por Pix, cartão de crédito (com validação do número) ou na recepção, e tela de matrícula concluída
 
-### 👤 Entrar e Dados do Aluno
+### 👤 Entrar, Área do Aluno e Dados do Aluno
 - Login do aluno e página com os dados de cadastro e da matrícula
+- **Área do aluno** com os dados que o sistema desktop registra: treinos montados pelo instrutor (com progresso do dia), avaliações físicas com IMC e classificação, frequência por mês e agenda das aulas com a próxima aula
 
 ### 📊 Dashboard de Avaliações Físicas
 - Tabela dinâmica com adicionar, excluir, excluir selecionados, busca, ordenação e paginação
 - Contadores, histórico de alterações e tema claro/escuro
 - Fluxo completo: **agendar → confirmar → realizar avaliação (IMC) → relatório para impressão**
 - Reagendamento e validações de data, horário e conflito de agenda
+
+### ❓ Dúvidas Frequentes e Mapa do Site
+- Página de **dúvidas frequentes** com busca e filtro por assunto (planos, matrícula e pagamento, aulas, área do aluno e acessibilidade)
+- **Mapa do site** com todas as páginas e seções e o caminho até cada uma
 
 ### ♿ Acessibilidade
 - **Widget de acessibilidade** em todas as páginas ([sinanisler/accessibility-widget](https://github.com/sinanisler/accessibility-widget)): tamanho do texto, alto contraste, filtros para daltonismo, fonte para dislexia, cursor maior, leitura em voz alta e mais
@@ -131,8 +136,10 @@ Project-alpha-Bootstrap/
     ├── index.html                    # Página inicial
     ├── cadastro.html                 # Cadastro e matrícula
     ├── login.html                    # Login do aluno
+    ├── area-aluno.html               # Área do aluno (treino, avaliações, frequência e agenda)
     ├── aluno.html                    # Dados do aluno
     ├── dashboard.html                # Dashboard de avaliações físicas
+    ├── faq.html                      # Dúvidas frequentes e mapa do site
     │
     └── 📁 assets/
         ├── 📁 css/                   # custom-home.css = identidade visual da Project Alpha
@@ -141,6 +148,8 @@ Project-alpha-Bootstrap/
             ├── script.js             # Interações da página inicial
             ├── dashboard.js          # Lógica do dashboard
             ├── planos.js             # Botão Mensal / Anual dos planos
+            ├── area-aluno.js         # Área do aluno
+            ├── faq.js                # Dúvidas frequentes (busca e filtro)
             ├── matricula.js          # Planos, valores e pagamento
             ├── acessibilidade.js     # Carrega o widget de acessibilidade
             ├── 📁 accessibility-widget/  # Widget de acessibilidade (GPL-3.0)
@@ -187,7 +196,9 @@ Acesse `http://localhost:8000` (ou o endereço indicado).
 | Início | `index.html` | Apresentação da academia, planos, aulas, galeria e equipe |
 | Cadastro | `cadastro.html` | Cadastro, escolha do plano e pagamento da matrícula |
 | Entrar | `login.html` | Login do aluno |
+| Área do aluno | `area-aluno.html` | Treino, avaliações físicas, frequência e agenda de aulas |
 | Dados do aluno | `aluno.html` | Dados de cadastro e da matrícula do aluno |
+| Dúvidas frequentes | `faq.html` | Dúvidas por assunto, com busca, e mapa do site |
 | Dashboard | `dashboard.html` | Agendamento e acompanhamento das avaliações físicas |
 
 ## 🎯 Objetivos do Projeto
@@ -221,6 +232,19 @@ Acesse `http://localhost:8000` (ou o endereço indicado).
 - [Documentação Vercel](https://vercel.com/docs)
 
 ## 📝 Histórico de Versões
+
+### v3.1.0 - Área do aluno, dúvidas frequentes e ajustes da avaliação
+**Data:** 2026-12-01
+
+#### 🚀 Adicionado
+- **Área do aluno** (`area-aluno.html`): treino com progresso do dia, avaliações físicas com IMC e classificação, frequência por mês e agenda das aulas, com os dados no formato das structs do sistema desktop
+- **Dúvidas frequentes** (`faq.html`) com busca, filtro por assunto e **mapa do site**
+
+#### 🔧 Modificado
+- Dashboard sem `alert()` e `confirm()`: mensagem na própria tela quando nada está selecionado e modal do Bootstrap para confirmar exclusões (ponto de melhoria da avaliação)
+- Detalhes dos professores com painel mais largo e fonte maior, para facilitar a leitura
+- Login do aluno leva para a Área do aluno; a página Dados do aluno passou a ser do aluno de exemplo Luiggi
+- "Dúvidas frequentes" no menu Sobre de todas as páginas; corrigido o link "Especialistas" do cadastro e do login, que levava a uma seção inexistente (agora "Profissionais")
 
 ### v3.0.0 - Nova versão em Bootstrap
 **Data:** 2026-11-21
