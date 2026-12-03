@@ -34,11 +34,11 @@
     <!-- Template base (NÃO EDITAR) -->
     <link rel="stylesheet" type="text/css" href="assets/css/style.css">
 
-    <!-- AdminLTE (CSS) — ajusta espaçamentos e tipografia do formulário -->
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/admin-lte@4.9.1/dist/css/adminlte.min.css" />
-
     <!-- Customização da marca — deve ser sempre o último -->
     <link rel="stylesheet" type="text/css" href="assets/css/custom-home.css">
+
+    <!-- Estilos da página de login -->
+    <link rel="stylesheet" type="text/css" href="assets/css/login.css">
 
     <style>
         a { text-decoration: none; } 
@@ -94,29 +94,11 @@
             margin-bottom: 10px;
         }
 
-        .card,
-        .form-control,
-        .form-select,
-        textarea.form-control {
-            background-color: #111111 !important;
-            color: #ffffff !important;
-            border-color: rgba(255,255,255,0.18) !important;
-        }
-
-        .form-control::placeholder,
-        .form-select::placeholder,
-        textarea.form-control::placeholder {
-            color: rgba(255,255,255,0.55) !important;
-        }
-
-        .form-label,
-        .card-header .h1,
-        .card-header p {
-            color: #ffffff !important;
-        }
     </style>
 </head>
 <body>
+    <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+
     <!-- Menu Computador -->
     <header class="site-header sticky-top">
         <div class="top-bar">
@@ -226,44 +208,78 @@
         </div>
     </div>
 
-    <main class="container d-flex flex-column align-items-center mt-4">
-        <div class="col-lg-6 mt-5">
-            <div class="card mb-4 bg-dark text-white border-top border-danger border-3">
-                <div class="card-header bg-dark border-0">
-                    <div class="h1 text-white mb-2">FAZER LOGIN</div>
-                    <p class="h5 text-light">Entre com seus dados para acessar a plataforma da academia e navegar pelos serviços disponíveis.</p>
-                </div>
-                <div class="card-body">
-                    <form id="loginForm">
-                        <div class="mb-3 col-md-12">
-                            <label class="form-label" for="genero">Entrar como <span class="text-danger" aria-label="obrigatório">*</span></label>
-                            <select class="form-select bg-dark text-white border border-secondary" id="genero" required="">
-                                <option value="" selected disabled>Selecione o perfil</option>
-                                <option value="aluno">Aluno</option>
-                                <option value="personal">Personal Trainer</option>
-                                <option value="admin">Administrador</option>
-                            </select>
-                        </div>
+    <main class="login-page" id="conteudo">
+        <div class="container">
+            <div class="login-shell">
 
-                        <div class="mb-3 col-md-12">
-                            <label class="form-label" for="email">E-mail <span class="text-danger" aria-label="obrigatório">*</span></label>
-                            <input type="email" class="form-control bg-dark text-white border border-secondary" id="email" placeholder="seuemail@exemplo.com" required="">
-                        </div>
+                <!-- Painel da marca (some no celular) -->
+                <aside class="login-brand" aria-hidden="true">
+                    <p class="login-eyebrow">Área restrita</p>
+                    <p class="login-brand-title">Bem-vindo de volta à <span>Alpha</span></p>
+                    <p class="login-brand-text">Seu treino, suas avaliações e sua agenda em um só lugar.</p>
+                    <ul class="login-perks">
+                        <li><i class="fa-solid fa-dumbbell"></i>Treino do dia e evolução</li>
+                        <li><i class="fa-solid fa-heart-pulse"></i>Avaliações físicas</li>
+                        <li><i class="fa-solid fa-calendar-check"></i>Agenda de aulas</li>
+                    </ul>
+                </aside>
 
-                        <div class="mb-3 col-md-12">
-                            <label class="form-label" for="senha">Senha <span class="text-danger" aria-label="obrigatório">*</span></label>
-                            <input type="password" class="form-control bg-dark text-white border border-secondary" id="senha" placeholder="Digite sua senha" required="">
-                            <div class="mt-2 text-end">
-                                <a href="#" class="text-danger text-decoration-none fw-semibold">Esqueci minha senha</a>
+                <!-- Formulário -->
+                <section class="login-panel" aria-labelledby="login-titulo">
+                    <p class="login-eyebrow">Acesso à plataforma</p>
+                    <h1 class="login-title" id="login-titulo">Fazer login</h1>
+                    <p class="login-sub">Entre com seus dados para acessar a plataforma da academia e navegar pelos serviços disponíveis.</p>
+
+                    <form id="loginForm" class="login-form" novalidate>
+                        <fieldset class="login-perfis" id="perfis">
+                            <legend>Entrar como <span class="obrigatorio" aria-hidden="true">*</span><span class="visually-hidden">(obrigatório)</span></legend>
+                            <div class="perfil-opcoes">
+                                <div class="perfil-opcao">
+                                    <input type="radio" name="perfil" id="perfil-aluno" value="aluno" required>
+                                    <label for="perfil-aluno"><i class="fa-solid fa-user" aria-hidden="true"></i>Aluno</label>
+                                </div>
+                                <div class="perfil-opcao">
+                                    <input type="radio" name="perfil" id="perfil-personal" value="personal">
+                                    <label for="perfil-personal"><i class="fa-solid fa-dumbbell" aria-hidden="true"></i>Personal Trainer</label>
+                                </div>
+                                <div class="perfil-opcao">
+                                    <input type="radio" name="perfil" id="perfil-admin" value="admin">
+                                    <label for="perfil-admin"><i class="fa-solid fa-user-shield" aria-hidden="true"></i>Administrador</label>
+                                </div>
                             </div>
+                            <div class="invalid-feedback">Selecione o seu perfil.</div>
+                        </fieldset>
+
+                        <div class="login-field">
+                            <label class="form-label" for="email">E-mail <span class="obrigatorio" aria-hidden="true">*</span><span class="visually-hidden">(obrigatório)</span></label>
+                            <div class="login-input">
+                                <i class="fa-solid fa-envelope" aria-hidden="true"></i>
+                                <input type="email" class="form-control" id="email" name="email" placeholder="seuemail@exemplo.com" autocomplete="email" required>
+                            </div>
+                            <div class="invalid-feedback">Informe um e-mail válido.</div>
                         </div>
 
-                        <hr>
+                        <div class="login-field">
+                            <div class="login-label-row">
+                                <label class="form-label" for="senha">Senha <span class="obrigatorio" aria-hidden="true">*</span><span class="visually-hidden">(obrigatório)</span></label>
+                                <a href="#" class="login-esqueci">Esqueci minha senha</a>
+                            </div>
+                            <div class="login-input">
+                                <i class="fa-solid fa-lock" aria-hidden="true"></i>
+                                <input type="password" class="form-control" id="senha" name="senha" placeholder="Digite sua senha" autocomplete="current-password" required>
+                            </div>
+                            <div class="invalid-feedback">Informe sua senha.</div>
+                        </div>
 
-                        <button class="btn btn-btn-success" type="submit">Entrar</button>
-                        <button class="btn btn-danger" type="reset">Cancelar</button>
+                        <div class="login-acoes">
+                            <button class="btn btn-entrar" type="submit">Entrar<i class="fa-solid fa-arrow-right-to-bracket" aria-hidden="true"></i></button>
+                            <button class="btn btn-cancelar" type="reset">Cancelar</button>
+                        </div>
                     </form>
-                </div>
+
+                    <p class="login-cadastro">Ainda não é aluno? <a href="cadastro.html">Matricule-se</a></p>
+                </section>
+
             </div>
         </div>
     </main>
@@ -276,24 +292,63 @@
     <script>
         document.addEventListener('DOMContentLoaded', function () {
             const loginForm = document.getElementById('loginForm');
-            const perfilSelect = document.getElementById('genero');
+            const perfis = document.getElementById('perfis');
 
-            if (!loginForm || !perfilSelect) return;
+            if (!loginForm || !perfis) return;
+
+            function perfilEscolhido() {
+                const marcado = loginForm.querySelector('input[name="perfil"]:checked');
+                return marcado ? marcado.value : '';
+            }
+
+            // Marca cada campo com erro (a mensagem fica fora do campo com ícone)
+            function marcarCampos() {
+                loginForm.querySelectorAll('.login-field').forEach(function (campo) {
+                    const input = campo.querySelector('.form-control');
+                    campo.classList.toggle('is-invalid', !input.checkValidity());
+                });
+            }
+
+            loginForm.addEventListener('input', function () {
+                if (loginForm.classList.contains('was-validated')) marcarCampos();
+            });
+
+            // Mensagem do grupo de perfis aparece/some junto com a validação
+            perfis.addEventListener('change', function () {
+                perfis.classList.remove('is-invalid');
+            });
 
             loginForm.addEventListener('submit', function (event) {
                 event.preventDefault();
 
-                if (perfilSelect.value === 'admin' || perfilSelect.value === 'personal') {
+                const perfil = perfilEscolhido();
+                loginForm.classList.add('was-validated');
+                perfis.classList.toggle('is-invalid', !perfil);
+                marcarCampos();
+
+                if (!loginForm.checkValidity()) {
+                    const primeiroInvalido = loginForm.querySelector('input:invalid');
+                    if (primeiroInvalido) primeiroInvalido.focus();
+                    return;
+                }
+
+                if (perfil === 'admin' || perfil === 'personal') {
                     window.location.href = 'dashboard.html';
                     return;
                 }
 
-                if (perfilSelect.value === 'aluno') {
+                if (perfil === 'aluno') {
                     window.location.href = 'area-aluno.html';
-                    return;
                 }
+            });
 
-                loginForm.submit();
+            // "Cancelar" limpa o formulário e as mensagens de erro
+            loginForm.addEventListener('reset', function () {
+                loginForm.classList.remove('was-validated');
+                perfis.classList.remove('is-invalid');
+                loginForm.querySelectorAll('.login-field').forEach(function (campo) {
+                    campo.classList.remove('is-invalid');
+                });
             });
         });
     </script>

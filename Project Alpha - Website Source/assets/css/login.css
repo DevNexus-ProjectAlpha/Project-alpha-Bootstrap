@@ -1,0 +1,381 @@
+/* ==========================================================================
+   LOGIN — Project Alpha
+   Painel dividido: foto da marca à esquerda, formulário à direita.
+   Usa as variáveis de custom-home.css (--alpha-*).
+   ========================================================================== */
+
+.login-page {
+  position: relative;
+  padding: 72px 0 96px;
+  background:
+    radial-gradient(900px 480px at 85% 0%, rgba(193, 18, 31, 0.14), transparent 60%),
+    var(--alpha-bg);
+}
+
+.login-shell {
+  display: grid;
+  grid-template-columns: 5fr 6fr;
+  max-width: 1080px;
+  margin: 0 auto;
+  border: 1px solid var(--alpha-line);
+  border-radius: var(--alpha-radius-xl);
+  overflow: hidden;
+  background: var(--alpha-panel);
+  box-shadow: var(--alpha-shadow);
+}
+
+/* ---------- Painel da marca ---------- */
+.login-brand {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 18px;
+  min-height: 600px;
+  padding: 44px 40px;
+  background:
+    linear-gradient(180deg, rgba(5, 5, 5, 0) 0%, rgba(5, 5, 5, 0.1) 30%, rgba(5, 5, 5, 0.82) 58%, rgba(5, 5, 5, 0.97) 100%),
+    url("../images/hero1-bg2.jpg") 74% top / cover no-repeat;
+  border-right: 1px solid var(--alpha-line);
+}
+
+.login-brand::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 4px;
+  background: var(--alpha-red);
+}
+
+.login-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  color: var(--alpha-red);
+  font-family: var(--alpha-font-body);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: var(--alpha-tracking-eyebrow);
+  text-transform: uppercase;
+}
+
+.login-eyebrow::before {
+  content: "";
+  width: 28px;
+  height: 2px;
+  background: currentColor;
+}
+
+.login-brand-title {
+  margin: 0;
+  font-family: var(--alpha-font-display) !important;
+  font-size: clamp(2.6rem, 4vw, 3.4rem) !important;
+  font-weight: 400 !important;
+  line-height: 0.95;
+  letter-spacing: var(--alpha-tracking-display);
+  text-transform: uppercase;
+}
+
+.login-brand-title span { color: var(--alpha-red-glow); }
+
+.login-brand-text {
+  margin: 0;
+  max-width: 34ch;
+  color: var(--alpha-text-soft);
+  font-size: 0.98rem;
+  line-height: 1.6;
+}
+
+.login-perks {
+  display: grid;
+  gap: 12px;
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.login-perks li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--alpha-white);
+  font-size: 0.93rem;
+  font-weight: 500;
+}
+
+.login-perks i {
+  display: inline-grid;
+  place-items: center;
+  flex: 0 0 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: rgba(193, 18, 31, 0.18);
+  border: 1px solid rgba(193, 18, 31, 0.45);
+  color: var(--alpha-white);
+  font-size: 0.85rem;
+}
+
+/* ---------- Formulário ---------- */
+.login-panel {
+  padding: 48px 52px 44px;
+}
+
+.login-title {
+  margin: 10px 0 8px;
+  font-family: var(--alpha-font-display) !important;
+  font-size: clamp(2.4rem, 4vw, 3rem) !important;
+  font-weight: 400 !important;
+  line-height: 1;
+  letter-spacing: var(--alpha-tracking-display);
+  text-transform: uppercase;
+}
+
+.login-sub {
+  margin: 0 0 30px;
+  color: var(--alpha-text-muted);
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+.login-form .form-label,
+.login-form legend {
+  display: block;
+  margin-bottom: 8px;
+  color: var(--alpha-white);
+  font-family: var(--alpha-font-body);
+  font-size: 0.86rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.login-form .obrigatorio { color: var(--alpha-required); }
+
+.login-field { margin-bottom: 20px; }
+
+/* Perfil: três opções em botões (radio) */
+.login-perfis {
+  margin: 0 0 22px;
+  padding: 0;
+  border: 0;
+}
+
+.login-perfis legend { float: none; width: auto; padding: 0; }
+
+.perfil-opcoes {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.perfil-opcao { position: relative; margin: 0; }
+
+.perfil-opcao input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.perfil-opcao label {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 100%;
+  min-height: 88px;
+  padding: 14px 8px;
+  border: 1px solid var(--alpha-line-strong);
+  border-radius: var(--alpha-radius-md);
+  background: var(--alpha-panel-2);
+  color: var(--alpha-text-soft);
+  font-size: 0.85rem;
+  font-weight: 600;
+  line-height: 1.2;
+  text-align: center;
+  cursor: pointer;
+  transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+}
+
+.perfil-opcao label i {
+  font-size: 1.25rem;
+  color: var(--alpha-text-muted);
+  transition: color 0.2s ease;
+}
+
+.perfil-opcao label:hover {
+  border-color: rgba(193, 18, 31, 0.6);
+  color: var(--alpha-white);
+}
+
+.perfil-opcao input:checked + label {
+  border-color: var(--alpha-red);
+  background: rgba(193, 18, 31, 0.14);
+  color: var(--alpha-white);
+  box-shadow: inset 0 0 0 1px var(--alpha-red);
+}
+
+.perfil-opcao input:checked + label i { color: var(--alpha-red-glow); }
+
+.perfil-opcao input:focus-visible + label {
+  outline: 2px solid var(--alpha-white);
+  outline-offset: 2px;
+}
+
+.login-perfis.is-invalid .perfil-opcao label { border-color: var(--bs-form-invalid-border-color, #dc3545); }
+.login-perfis.is-invalid .invalid-feedback { display: block; }
+
+/* Campos com ícone */
+.login-input {
+  position: relative;
+}
+
+.login-input > i {
+  position: absolute;
+  top: 50%;
+  left: 18px;
+  transform: translateY(-50%);
+  color: var(--alpha-text-muted);
+  font-size: 0.95rem;
+  pointer-events: none;
+  transition: color 0.2s ease;
+}
+
+.login-input .form-control {
+  height: 52px;
+  padding-left: 48px;
+  border: 1px solid var(--alpha-line-strong);
+  border-radius: var(--alpha-radius-md);
+  background-color: var(--alpha-panel-2);
+  color: var(--alpha-white);
+  font-size: 0.95rem;
+}
+
+.login-input .form-control::placeholder { color: var(--alpha-text-muted); }
+
+.login-input .form-control:focus {
+  border-color: var(--alpha-red);
+  background-color: var(--alpha-panel-2);
+  color: var(--alpha-white);
+  box-shadow: 0 0 0 3px rgba(193, 18, 31, 0.25);
+}
+
+.login-input:focus-within > i { color: var(--alpha-red-glow); }
+
+/* Mensagens de validação do Bootstrap no tema escuro */
+/* A mensagem fica fora de .login-input (o ícone não desce); exibida via JS/CSS */
+.login-field.is-invalid .invalid-feedback { display: block; }
+
+.login-form .invalid-feedback {
+  color: var(--alpha-required);
+  font-size: 0.82rem;
+  font-weight: 500;
+}
+
+.login-form.was-validated .form-control:invalid,
+.login-form .form-control.is-invalid {
+  border-color: var(--alpha-required);
+  background-image: none;
+}
+
+.login-form.was-validated .form-control:valid {
+  border-color: var(--alpha-line-strong);
+  background-image: none;
+}
+
+.login-label-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.login-esqueci {
+  margin-bottom: 8px;
+  color: var(--alpha-text-soft);
+  font-size: 0.82rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.login-esqueci:hover,
+.login-esqueci:focus-visible { color: var(--alpha-red-glow); }
+
+/* Ações */
+.login-acoes {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 12px;
+  margin-top: 28px;
+}
+
+.login-acoes .btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  height: 52px;
+  padding: 0 26px;
+  border-radius: var(--alpha-radius-md);
+  font-family: var(--alpha-font-body);
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-transform: none;
+}
+
+.login-acoes .btn-entrar {
+  border: 0;
+  background-color: var(--alpha-red) !important;
+  color: var(--alpha-white);
+}
+
+.login-acoes .btn-entrar:hover,
+.login-acoes .btn-entrar:focus-visible {
+  background-color: var(--alpha-red-hover) !important;
+  color: var(--alpha-white);
+}
+
+.login-acoes .btn-cancelar {
+  border: 1px solid var(--alpha-line-strong);
+  background-color: transparent !important;
+  color: var(--alpha-text-soft);
+}
+
+.login-acoes .btn-cancelar:hover,
+.login-acoes .btn-cancelar:focus-visible {
+  border-color: var(--alpha-white);
+  color: var(--alpha-white);
+}
+
+.login-cadastro {
+  margin: 26px 0 0;
+  padding-top: 22px;
+  border-top: 1px solid var(--alpha-line);
+  color: var(--alpha-text-muted);
+  font-size: 0.9rem;
+  text-align: center;
+}
+
+.login-cadastro a {
+  color: var(--alpha-white);
+  font-weight: 700;
+  text-decoration: none;
+  border-bottom: 2px solid var(--alpha-red);
+}
+
+.login-cadastro a:hover { color: var(--alpha-red-glow); }
+
+/* ---------- Responsivo ---------- */
+@media (max-width: 991.98px) {
+  .login-page { padding: 32px 0 72px; }
+  .login-shell { grid-template-columns: 1fr; max-width: 560px; }
+  .login-brand { display: none; }
+  .login-panel { padding: 36px 28px 32px; }
+}
+
+@media (max-width: 420px) {
+  .login-panel { padding: 30px 20px 26px; }
+  .perfil-opcao label { min-height: 80px; font-size: 0.8rem; }
+  .login-acoes { grid-template-columns: 1fr; }
+}
