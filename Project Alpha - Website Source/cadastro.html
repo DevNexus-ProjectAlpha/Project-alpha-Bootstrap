@@ -260,6 +260,7 @@
                         </li>
                         <li><a href="index.html#modalidades">Modalidades</a></li>
                         <li><a href="index.html#planos">Planos</a></li>
+                        <li><a href="index.html#galeria">Galeria</a></li>
                         <li><a href="login.html">Entrar</a></li>
                     </ul>
                 </div>
@@ -277,11 +278,11 @@
                     <img src="./assets/images/Logo-nav.png" alt="Project Alpha Academia">
                 </a>
             </div>
-            <div class="menu-toggle">
-                <i class="fa-solid fa-bars"></i>
-            </div>
+            <button type="button" class="menu-toggle" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu-mobile">
+          <i class="fa-solid fa-bars" aria-hidden="true"></i>
+        </button>
         </div>
-        <div class="menu-content">
+        <div class="menu-content" id="menu-mobile">
             <div class="menu">
                 <ul>
                     <li><a href="index.html">Início</a></li>
@@ -296,6 +297,7 @@
                     </li>
                     <li><a href="index.html#modalidades">Modalidades</a></li>
                     <li><a href="index.html#planos">Planos</a></li>
+                    <li><a href="index.html#galeria">Galeria</a></li>
                     <li><a href="login.html">Entrar</a></li>
                 </ul>
             </div>
@@ -778,14 +780,6 @@
     <script src="assets/js/owl.carousel.min.js"></script>
     <script src="assets/js/venobox.min.js"></script>
     <script src="assets/js/script.js"></script>
-    <script>
-        document.querySelectorAll('.mobile-menu a[href^="#"]').forEach(function (link) {
-            link.addEventListener('click', function () {
-                var content = document.querySelector('.mobile-menu .menu-content');
-                if (content) { content.style.display = 'none'; }
-            });
-        });
-    </script>
     
     <!-- Bootstrap JS (inclui o Popper) -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>

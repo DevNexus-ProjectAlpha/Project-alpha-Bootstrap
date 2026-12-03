@@ -2,12 +2,44 @@ $(document).ready(function(){
   
   // ===== Mobile-Menu =====>
 
-  $(".mobile-menu .menu-toggle").click(function () {
-    $(".menu-content").slideToggle();
+  const $menuToggle = $(".mobile-menu .menu-toggle");
+  const $menuContent = $(".mobile-menu .menu-content");
+
+  function setMobileMenu(open) {
+    if (open) { $menuContent.stop(true, true).slideDown(250); }
+    else { $menuContent.stop(true, true).slideUp(200); }
+    $menuToggle
+      .attr({ "aria-expanded": String(open), "aria-label": open ? "Fechar menu" : "Abrir menu" })
+      .find("i").toggleClass("fa-bars", !open).toggleClass("fa-xmark", open);
+  }
+
+  $menuToggle.on("click", function () {
+    setMobileMenu($menuToggle.attr("aria-expanded") !== "true");
   });
 
-  $(".mobile-menu .fa-chevron-down").click(function () {
-    $(".mobail-submenu").slideToggle();
+  // "Sobre" abre/fecha o submenu em vez de navegar ("Nossa história" leva à seção)
+  $(".mobile-menu .mobail-dropdown > a")
+    .attr({ role: "button", "aria-expanded": "false" })
+    .on("click", function (e) {
+      e.preventDefault();
+      const $item = $(this).parent();
+      const open = !$item.hasClass("is-open");
+      $item.toggleClass("is-open", open);
+      $(this).attr("aria-expanded", String(open));
+      $item.children(".mobail-submenu").stop(true, true).slideToggle(200);
+    });
+
+  // Links para seções da própria página fecham o menu
+  $(".mobile-menu .menu-content a").not(".mobail-dropdown > a").on("click", function () {
+    if ((this.getAttribute("href") || "").charAt(0) === "#") { setMobileMenu(false); }
+  });
+
+  // Esc fecha o menu e devolve o foco ao botão
+  $(document).on("keydown", function (e) {
+    if (e.key === "Escape" && $menuToggle.attr("aria-expanded") === "true") {
+      setMobileMenu(false);
+      $menuToggle.trigger("focus");
+    }
   });
 
   /*================

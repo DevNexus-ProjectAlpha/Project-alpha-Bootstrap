@@ -2073,3 +2073,57 @@ body,
 @media (min-width: 1200px) {
   .section-title h2.title { font-size: 60px; }
 }
+
+/* ==========================================================================
+   BARRA DE NAVEGAÇÃO — correções
+   ========================================================================== */
+
+/* O template aplicava "capitalize" e gerava "Ergonomia E Acessibilidade" */
+.site-header .menu-bar .main-menu ul li a,
+.site-header .menu-bar .main-menu ul li.dropdown .sub-menu li a,
+.mobile-menu .menu-content .menu li a {
+  text-transform: none;
+}
+
+/* Submenu "Sobre" acessível pelo teclado (Tab), não só pelo mouse */
+.site-header .menu-bar .main-menu ul li.dropdown:focus-within .sub-menu {
+  top: 100%;
+  opacity: 1;
+  visibility: visible;
+}
+/* visibility sem atraso: senão o Tab pula os itens enquanto o submenu anima */
+.site-header .menu-bar .main-menu ul li.dropdown .sub-menu {
+  transition: top 0.3s ease, opacity 0.3s ease, visibility 0s linear 0.3s;
+}
+.site-header .menu-bar .main-menu ul li.dropdown:hover .sub-menu,
+.site-header .menu-bar .main-menu ul li.dropdown:focus-within .sub-menu {
+  transition: top 0.3s ease, opacity 0.3s ease, visibility 0s;
+}
+.site-header .menu-bar .main-menu ul li.dropdown > a i,
+.mobile-menu .mobail-dropdown > a i {
+  transition: transform 0.25s ease;
+}
+.site-header .menu-bar .main-menu ul li.dropdown:hover > a i,
+.site-header .menu-bar .main-menu ul li.dropdown:focus-within > a i,
+.mobile-menu .mobail-dropdown.is-open > a i {
+  transform: rotate(180deg);
+}
+
+/* Botão do menu mobile (era uma <div>, sem acesso por teclado) */
+.mobile-menu .menu-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  border-radius: var(--alpha-radius-md);
+}
+.mobile-menu .menu-toggle i { width: 24px; text-align: center; }
+
+/* O header mobile tem ~106px: o título da seção ficava escondido atrás dele */
+@media (max-width: 991px) {
+  [id] { scroll-margin-top: 115px; }
+}

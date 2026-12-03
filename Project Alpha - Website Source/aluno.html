@@ -447,6 +447,7 @@
                 </li>
                 <li><a href="index.html#modalidades">Modalidades</a></li>
                 <li><a href="index.html#planos">Planos</a></li>
+                <li><a href="index.html#galeria">Galeria</a></li>
                 <li><a href="area-aluno.html">Área do aluno</a></li>
             </ul>
             </div>
@@ -464,11 +465,11 @@
             <img src="assets/images/Logo-nav.png" alt="Project Alpha Academia">
             </a>
         </div>
-        <div class="menu-toggle">
-            <i class="fa-solid fa-bars"></i>
+        <button type="button" class="menu-toggle" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu-mobile">
+          <i class="fa-solid fa-bars" aria-hidden="true"></i>
+        </button>
         </div>
-        </div>
-        <div class="menu-content">
+        <div class="menu-content" id="menu-mobile">
         <div class="menu">
             <ul>
             <li><a href="index.html">Início</a></li>
@@ -483,8 +484,9 @@
             </li>
             <li><a href="index.html#modalidades">Modalidades</a></li>
             <li><a href="index.html#planos">Planos</a></li>
+            <li><a href="index.html#galeria">Galeria</a></li>
             <li><a href="area-aluno.html">Área do aluno</a></li>
-            <li><a href="login.html">Entrar</a></li>
+            <li><a href="index.html">Sair</a></li>
             </ul>
         </div>
         <div class="info">
@@ -507,7 +509,7 @@
             <i class="fa-solid fa-magnifying-glass"></i>
             </div>
             <div class="button">
-            <a href="cadastro.html" rel="noopener" class="btn">Matricule-se<i class="fa-solid fa-arrow-right"></i></a>
+            <a href="index.html" rel="noopener" class="btn">Sair</a>
             </div>
         </div>
         </div>
@@ -631,15 +633,6 @@
     <script src="assets/js/script.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 
-    <!-- Navegação por âncora: fecha o menu mobile ao clicar em uma seção -->
-    <script>
-      document.querySelectorAll('.mobile-menu a[href^="#"]').forEach(function (link) {
-        link.addEventListener('click', function () {
-          var content = document.querySelector('.mobile-menu .menu-content');
-          if (content) { content.style.display = 'none'; }
-        });
-      });
-    </script>
 
     <!-- VLibras: tradução para Libras (governo federal - vlibras.gov.br); precisa de internet -->
     <div vw class="enabled">
