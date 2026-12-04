@@ -349,10 +349,13 @@ function abrirPagamento() {
     let nome = document.querySelector('#nome').value.trim();
 
     document.querySelector('#resumoPagamento').innerHTML = `
-        <div class="fw-bold mb-2"><i class="fa-solid fa-user me-2"></i>${nome}</div>
+        <div class="fw-bold mb-2"><i class="fa-solid fa-user me-2"></i><span id="resumoNomeAluno"></span></div>
         ${htmlResumo(m)}
         <div class="linha small mt-2"><span>Vigência</span><span>${formatarDataBR(m.inicio)} a ${formatarDataBR(m.termino)}</span></div>
         <div class="linha"><span>1ª mensalidade (cobrada na matrícula)</span><span class="fw-bold">${moeda(m.parcela)}</span></div>`;
+
+    // o nome digitado entra como texto puro (textContent), nunca como HTML: evita injeção de código
+    document.querySelector('#resumoNomeAluno').textContent = nome;
 
     document.querySelector('#codigoPix').textContent = gerarCodigoPix(m.parcela);
 
@@ -394,7 +397,7 @@ function mostrarSucesso(forma) {
     document.querySelector('#etapaSucesso').innerHTML = `
         <i class="fa-solid fa-circle-check sucesso-icone mb-3"></i>
         <h4 class="mb-1">Matrícula realizada!</h4>
-        <p class="text-white-50 mb-4">Bem-vindo(a) à Project Alpha, ${nome.split(' ')[0]}.</p>
+        <p class="text-white-50 mb-4">Bem-vindo(a) à Project Alpha, <span id="sucessoNomeAluno"></span>.</p>
         <div class="resumo-plano text-start mx-auto" style="max-width:480px">
             <div class="linha"><span>Código da matrícula</span><span class="fw-bold">${codigo}</span></div>
             <div class="linha"><span>Situação</span><span>${situacao}</span></div>
@@ -409,6 +412,9 @@ function mostrarSucesso(forma) {
             <a href="index.html" class="btn btn-btn-success"><i class="fa-solid fa-house me-1"></i> Ir para a página inicial</a>
             <button type="button" class="btn btn-danger" id="btnNovoCadastro">Fazer outro cadastro</button>
         </div>`;
+
+    // primeiro nome do aluno inserido como texto puro (textContent), nunca como HTML
+    document.querySelector('#sucessoNomeAluno').textContent = nome.split(' ')[0];
 
     document.querySelector('#etapaPagamento').classList.add('d-none');
     document.querySelector('#rodapePagamento').classList.add('d-none');

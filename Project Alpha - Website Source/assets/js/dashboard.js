@@ -782,7 +782,7 @@ function verRelatorio(id) {
             </div>
             <div class="inteiro">
                 <div class="rotulo">Observações</div>
-                <div class="valor"><i class="fa-solid fa-comment-medical"></i> ${obs}</div>
+                <div class="valor"><i class="fa-solid fa-comment-medical"></i> <span id="relatorioObs"></span></div>
             </div>
         </div>
 
@@ -831,6 +831,8 @@ function verRelatorio(id) {
         </div>`;
 
     document.querySelector('#documentoRelatorio').innerHTML = html;
+    // a observação é texto livre digitado: entra como texto puro (textContent), nunca como HTML
+    document.querySelector('#relatorioObs').textContent = obs;
 
     // abre o modal do Bootstrap com o documento
     bootstrap.Modal.getOrCreateInstance(document.querySelector('#modalRelatorio')).show();
