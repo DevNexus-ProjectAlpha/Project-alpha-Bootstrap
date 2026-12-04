@@ -262,7 +262,7 @@
                         <div class="login-field">
                             <div class="login-label-row">
                                 <label class="form-label" for="senha">Senha <span class="obrigatorio" aria-hidden="true">*</span><span class="visually-hidden">(obrigatório)</span></label>
-                                <a href="#" class="login-esqueci">Esqueci minha senha</a>
+                                <a href="#" class="login-esqueci" data-bs-toggle="modal" data-bs-target="#modalRecuperar">Esqueci minha senha</a>
                             </div>
                             <div class="login-input">
                                 <i class="fa-solid fa-lock" aria-hidden="true"></i>
@@ -284,6 +284,47 @@
         </div>
     </main>
 
+    <!-- Modal: recuperar senha (protótipo — nenhum e-mail é enviado de verdade) -->
+    <div class="modal fade modal-recuperar" id="modalRecuperar" tabindex="-1" aria-labelledby="tituloRecuperar" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2 class="modal-title" id="tituloRecuperar">Recuperar senha</h2>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Fechar"></button>
+                </div>
+
+                <!-- Etapa 1: informar o e-mail -->
+                <div class="modal-body" id="recuperarEtapaEmail">
+                    <p class="recuperar-texto">Informe o e-mail da sua conta e enviaremos um link para você criar uma nova senha.</p>
+                    <form id="recuperarForm" class="login-form" novalidate>
+                        <div class="login-field">
+                            <label class="form-label" for="recuperarEmail">E-mail <span class="obrigatorio" aria-hidden="true">*</span><span class="visually-hidden">(obrigatório)</span></label>
+                            <div class="login-input">
+                                <i class="fa-solid fa-envelope" aria-hidden="true"></i>
+                                <input type="email" class="form-control" id="recuperarEmail" name="recuperarEmail" placeholder="seuemail@exemplo.com" autocomplete="email" required>
+                            </div>
+                            <div class="invalid-feedback">Informe um e-mail válido.</div>
+                        </div>
+                        <div class="login-acoes">
+                            <button class="btn btn-entrar" type="submit">Enviar link<i class="fa-solid fa-paper-plane" aria-hidden="true"></i></button>
+                            <button class="btn btn-cancelar" type="button" data-bs-dismiss="modal">Cancelar</button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Etapa 2: confirmação -->
+                <div class="modal-body recuperar-sucesso d-none" id="recuperarEtapaSucesso" role="status">
+                    <span class="recuperar-icone" aria-hidden="true"><i class="fa-solid fa-check"></i></span>
+                    <p class="recuperar-sucesso-titulo">Link enviado!</p>
+                    <p class="recuperar-texto">Confira a caixa de entrada de <strong id="recuperarEmailEnviado"></strong> e siga as instruções para criar uma nova senha.</p>
+                    <div class="login-acoes recuperar-acoes">
+                        <button class="btn btn-entrar" type="button" data-bs-dismiss="modal">Voltar ao login</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <!-- Script necessário para o menu mobile -->
     <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
     <script src="assets/js/owl.carousel.min.js"></script>
@@ -302,15 +343,22 @@
             }
 
             // Marca cada campo com erro (a mensagem fica fora do campo com ícone)
-            function marcarCampos() {
-                loginForm.querySelectorAll('.login-field').forEach(function (campo) {
+            function marcarCampos(form) {
+                form.querySelectorAll('.login-field').forEach(function (campo) {
                     const input = campo.querySelector('.form-control');
                     campo.classList.toggle('is-invalid', !input.checkValidity());
                 });
             }
 
+            function limparErros(form) {
+                form.classList.remove('was-validated');
+                form.querySelectorAll('.login-field').forEach(function (campo) {
+                    campo.classList.remove('is-invalid');
+                });
+            }
+
             loginForm.addEventListener('input', function () {
-                if (loginForm.classList.contains('was-validated')) marcarCampos();
+                if (loginForm.classList.contains('was-validated')) marcarCampos(loginForm);
             });
 
             // Mensagem do grupo de perfis aparece/some junto com a validação
@@ -324,7 +372,7 @@
                 const perfil = perfilEscolhido();
                 loginForm.classList.add('was-validated');
                 perfis.classList.toggle('is-invalid', !perfil);
-                marcarCampos();
+                marcarCampos(loginForm);
 
                 if (!loginForm.checkValidity()) {
                     const primeiroInvalido = loginForm.querySelector('input:invalid');
@@ -344,11 +392,55 @@
 
             // "Cancelar" limpa o formulário e as mensagens de erro
             loginForm.addEventListener('reset', function () {
-                loginForm.classList.remove('was-validated');
+                limparErros(loginForm);
                 perfis.classList.remove('is-invalid');
-                loginForm.querySelectorAll('.login-field').forEach(function (campo) {
-                    campo.classList.remove('is-invalid');
-                });
+            });
+
+            // ===== Esqueci minha senha (simulado: não há backend) =====
+            const modalRecuperar = document.getElementById('modalRecuperar');
+            const recuperarForm = document.getElementById('recuperarForm');
+            const recuperarEmail = document.getElementById('recuperarEmail');
+            const etapaEmail = document.getElementById('recuperarEtapaEmail');
+            const etapaSucesso = document.getElementById('recuperarEtapaSucesso');
+
+            if (!modalRecuperar || !recuperarForm) return;
+
+            // Ao abrir, aproveita o e-mail já digitado no login
+            modalRecuperar.addEventListener('show.bs.modal', function () {
+                const emailLogin = document.getElementById('email').value.trim();
+                if (emailLogin && !recuperarEmail.value) recuperarEmail.value = emailLogin;
+            });
+
+            modalRecuperar.addEventListener('shown.bs.modal', function () {
+                recuperarEmail.focus();
+            });
+
+            recuperarForm.addEventListener('input', function () {
+                if (recuperarForm.classList.contains('was-validated')) marcarCampos(recuperarForm);
+            });
+
+            recuperarForm.addEventListener('submit', function (event) {
+                event.preventDefault();
+                recuperarForm.classList.add('was-validated');
+                marcarCampos(recuperarForm);
+
+                if (!recuperarForm.checkValidity()) {
+                    recuperarEmail.focus();
+                    return;
+                }
+
+                document.getElementById('recuperarEmailEnviado').textContent = recuperarEmail.value.trim();
+                etapaEmail.classList.add('d-none');
+                etapaSucesso.classList.remove('d-none');
+                etapaSucesso.querySelector('.btn').focus();
+            });
+
+            // Ao fechar, volta para a etapa inicial limpa
+            modalRecuperar.addEventListener('hidden.bs.modal', function () {
+                recuperarForm.reset();
+                limparErros(recuperarForm);
+                etapaSucesso.classList.add('d-none');
+                etapaEmail.classList.remove('d-none');
             });
         });
     </script>

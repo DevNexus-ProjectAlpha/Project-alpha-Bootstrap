@@ -366,6 +366,73 @@
 
 .login-cadastro a:hover { color: var(--alpha-red-glow); }
 
+/* ---------- Modal "Esqueci minha senha" ---------- */
+.modal-recuperar { --bs-backdrop-opacity: 0.75; }
+
+.modal-recuperar .modal-content {
+  border: 1px solid var(--alpha-line);
+  border-top: 3px solid var(--alpha-red);
+  border-radius: var(--alpha-radius-lg);
+  background: var(--alpha-panel);
+  color: var(--alpha-white);
+  box-shadow: var(--alpha-shadow);
+}
+
+.modal-recuperar .modal-header {
+  padding: 26px 28px 6px;
+  border-bottom: 0;
+}
+
+.modal-recuperar .modal-title {
+  margin: 0;
+  font-family: var(--alpha-font-display) !important;
+  font-size: 2.1rem !important;
+  font-weight: 400 !important;
+  line-height: 1;
+  letter-spacing: var(--alpha-tracking-display);
+  text-transform: uppercase;
+}
+
+.modal-recuperar .modal-body { padding: 8px 28px 28px; }
+
+.modal-recuperar .btn-close:focus { box-shadow: 0 0 0 3px rgba(193, 18, 31, 0.35); }
+
+.recuperar-texto {
+  margin: 0 0 22px;
+  color: var(--alpha-text-soft);
+  font-size: 0.93rem;
+  line-height: 1.6;
+}
+
+.recuperar-texto strong { display: inline-block; max-width: 100%; color: var(--alpha-white); overflow-wrap: anywhere; }
+
+.modal-recuperar .login-acoes { margin-top: 8px; }
+
+.recuperar-sucesso { text-align: center; padding-top: 18px; }
+
+.recuperar-icone {
+  display: inline-grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  margin-bottom: 16px;
+  border-radius: 50%;
+  background: rgba(193, 18, 31, 0.16);
+  border: 1px solid var(--alpha-red);
+  color: var(--alpha-red-glow);
+  font-size: 1.6rem;
+}
+
+.recuperar-sucesso-titulo {
+  margin: 0 0 8px;
+  font-family: var(--alpha-font-display);
+  font-size: 1.8rem;
+  letter-spacing: var(--alpha-tracking-display);
+  text-transform: uppercase;
+}
+
+.recuperar-acoes { grid-template-columns: 1fr; }
+
 /* ---------- Responsivo ---------- */
 @media (max-width: 991.98px) {
   .login-page { padding: 32px 0 72px; }
