@@ -212,6 +212,13 @@
         #modalPagamento .codigo-pix { font-family: monospace; font-size: .78rem; word-break: break-all; color: rgba(255,255,255,0.75); }
         #modalPagamento .sucesso-icone { font-size: 3.5rem; color: #4ade80; }
         #modalPagamento .aviso-demo { font-size: .78rem; color: rgba(255,255,255,0.55); }
+        #modalPagamento .aviso-cartao-demo {
+            display: flex; align-items: flex-start; gap: 10px;
+            margin-bottom: 1rem; padding: 12px 14px;
+            border: 1px solid rgba(193,18,31,0.55); border-left: 4px solid #c1121f; border-radius: 12px;
+            background: rgba(193,18,31,0.12); color: #fff; font-size: .88rem; line-height: 1.45;
+        }
+        #modalPagamento .aviso-cartao-demo i { color: #ff4d5a; margin-top: 2px; }
     </style>
 </head>
 <body>
@@ -673,6 +680,10 @@
 
                 <!-- Etapa 1: resumo + forma de pagamento -->
                 <div class="modal-body" id="etapaPagamento">
+                    <div class="aviso-cartao-demo" role="note">
+                        <i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i>
+                        <span><strong>Ambiente de demonstração.</strong> Use o cartão de teste já preenchido — não insira dados reais.</span>
+                    </div>
                     <div class="resumo-plano mb-4" id="resumoPagamento"></div>
 
                     <span class="form-label d-block mb-2">Forma de pagamento <span class="text-danger">*</span></span>
@@ -710,22 +721,22 @@
                         <div class="row">
                             <div class="mb-3 col-12">
                                 <label class="form-label" for="numeroCartao">Número do cartão <span class="text-danger">*</span></label>
-                                <input type="text" class="form-control bg-dark text-white border border-secondary" id="numeroCartao" placeholder="0000 0000 0000 0000" maxlength="19" inputmode="numeric" autocomplete="cc-number" onkeyup="mascara('#### #### #### ####', this, event)" onblur="validarNumeroCartao(this)">
+                                <input type="text" class="form-control bg-dark text-white border border-secondary" id="numeroCartao" value="4111 1111 1111 1111" placeholder="0000 0000 0000 0000" maxlength="19" inputmode="numeric" autocomplete="off" onkeyup="mascara('#### #### #### ####', this, event)" onblur="validarNumeroCartao(this)">
                                 <div class="invalid-feedback"></div>
                             </div>
                             <div class="mb-3 col-12">
                                 <label class="form-label" for="nomeCartao">Nome impresso no cartão <span class="text-danger">*</span></label>
-                                <input type="text" class="form-control bg-dark text-white border border-secondary" id="nomeCartao" placeholder="Como está no cartão" maxlength="40" autocomplete="cc-name" oninput="this.value = this.value.toUpperCase()" onblur="validarNomeCartao(this)">
+                                <input type="text" class="form-control bg-dark text-white border border-secondary" id="nomeCartao" placeholder="Como está no cartão" maxlength="40" autocomplete="off" oninput="this.value = this.value.toUpperCase()" onblur="validarNomeCartao(this)">
                                 <div class="invalid-feedback"></div>
                             </div>
                             <div class="mb-3 col-6">
                                 <label class="form-label" for="validadeCartao">Validade <span class="text-danger">*</span></label>
-                                <input type="text" class="form-control bg-dark text-white border border-secondary" id="validadeCartao" placeholder="MM/AA" maxlength="5" inputmode="numeric" autocomplete="cc-exp" onkeyup="mascara('##/##', this, event)" onblur="validarValidadeCartao(this)">
+                                <input type="text" class="form-control bg-dark text-white border border-secondary" id="validadeCartao" placeholder="MM/AA" maxlength="5" inputmode="numeric" autocomplete="off" onkeyup="mascara('##/##', this, event)" onblur="validarValidadeCartao(this)">
                                 <div class="invalid-feedback"></div>
                             </div>
                             <div class="mb-3 col-6">
                                 <label class="form-label" for="cvvCartao">CVV <span class="text-danger">*</span></label>
-                                <input type="password" class="form-control bg-dark text-white border border-secondary" id="cvvCartao" placeholder="000" maxlength="3" inputmode="numeric" autocomplete="cc-csc" onkeyup="mascara('###', this, event)" onblur="validarCVV(this)">
+                                <input type="password" class="form-control bg-dark text-white border border-secondary" id="cvvCartao" placeholder="000" maxlength="3" inputmode="numeric" autocomplete="off" onkeyup="mascara('###', this, event)" onblur="validarCVV(this)">
                                 <div class="invalid-feedback"></div>
                             </div>
                         </div>

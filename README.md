@@ -83,10 +83,13 @@ Projeto desenvolvido na disciplina **Projeto Integrador de Disciplinas II**, do 
 - Formulário completo com **máscaras** (CPF, telefone, CEP, altura) e **validações** com o *Invalid Input* do Bootstrap, sem `alert()`
 - Preenchimento automático do endereço pelo **ViaCEP**
 - Escolha de pacote, aulas adicionais, Alpha Pass e período (mensal, trimestral, semestral ou anual), com resumo do valor total
-- **Pagamento simulado** por Pix, cartão de crédito (com validação do número) ou na recepção, e tela de matrícula concluída
+- **Pagamento simulado** por Pix, cartão de crédito ou na recepção, e tela de matrícula concluída
+- **Cartão de demonstração:** o campo já vem com o cartão de teste `4111 1111 1111 1111`; o site só aceita os cartões de teste (`4111 1111 1111 1111` e `5555 5555 5555 4444`), sem receber dados reais, e mantém a validação do dígito verificador (algoritmo de Luhn)
 
 ### 👤 Entrar, Área do Aluno e Dados do Aluno
-- Login do aluno e página com os dados de cadastro e da matrícula
+- **Login** em painel dividido, com escolha do perfil (Aluno, Personal Trainer ou Administrador) e validação dos campos
+- **Esqueci minha senha:** modal com validação do e-mail e confirmação de envio simulada
+- Página com os dados de cadastro e da matrícula
 - **Área do aluno** com os dados que o sistema desktop registra: treinos montados pelo instrutor (com progresso do dia), avaliações físicas com IMC e classificação, frequência por mês e agenda das aulas com a próxima aula
 
 ### 📊 Dashboard de Avaliações Físicas
@@ -105,8 +108,15 @@ Projeto desenvolvido na disciplina **Projeto Integrador de Disciplinas II**, do 
 - **Navegação por teclado** e atributos **ARIA** em botões e elementos interativos
 
 ### 📱 Design Responsivo
-- Adaptação para todos os tamanhos de tela
+- Adaptação para todos os tamanhos de tela, sem rolagem lateral no celular
+- Menu do celular com submenu "Sobre", fechamento pela tecla Esc e ao escolher um link
 - Tabelas com rolagem lateral no tablet e layout em cards no celular
+
+### 🔒 Segurança
+- **Cabeçalhos HTTP** no `vercel.json`: Content-Security-Policy, HSTS, X-Frame-Options, X-Content-Type-Options, Referrer-Policy, Permissions-Policy e Cross-Origin-Opener-Policy
+- **SRI** (`integrity`) nas bibliotecas carregadas por CDN (Bootstrap, jQuery e AdminLTE)
+- Textos digitados pelo usuário exibidos com `textContent`, nunca como HTML
+- Pagamento só com cartões de teste: o site não recebe dados de cartão reais
 
 ## 🛠️ Tecnologias Utilizadas
 
@@ -117,7 +127,7 @@ Projeto desenvolvido na disciplina **Projeto Integrador de Disciplinas II**, do 
 | **JavaScript** | Interatividade, validações e regras de negócio |
 | **Bootstrap 5.3** | Layout, componentes e validação de formulários |
 | **Template FitCore** | Base visual do site ([TemplateMonster](https://www.templatemonster.com/pt-br/templates-de-site/504542.html)) |
-| **AdminLTE 4** | Tema das páginas de cadastro e login |
+| **AdminLTE 4** | Tema da página de cadastro |
 | **jQuery 3.7, Owl Carousel e VenoBox** | Interações da página inicial |
 | **Font Awesome 6** | Ícones |
 | **ViaCEP** | Busca de endereço pelo CEP |
@@ -130,9 +140,12 @@ Projeto desenvolvido na disciplina **Projeto Integrador de Disciplinas II**, do 
 Project-alpha-Bootstrap/
 │
 ├── README.md                         # Documentação do projeto
+├── vercel.json                       # Cabeçalhos de segurança (cópia para Root Directory na raiz)
 ├── 📁 documentation/                 # Documentação do template
+├── 📁 docs/atualizacoes/             # Imagens das atualizações (antes e depois)
 │
 └── 📁 Project Alpha - Website Source/
+    ├── vercel.json                   # Cabeçalhos de segurança do site (CSP, HSTS...)
     ├── index.html                    # Página inicial
     ├── cadastro.html                 # Cadastro e matrícula
     ├── login.html                    # Login do aluno
@@ -142,7 +155,7 @@ Project-alpha-Bootstrap/
     ├── faq.html                      # Dúvidas frequentes e mapa do site
     │
     └── 📁 assets/
-        ├── 📁 css/                   # custom-home.css = identidade visual da Project Alpha
+        ├── 📁 css/                   # custom-home.css = identidade visual; login.css = página de login
         ├── 📁 images/                # Logo, galeria, equipe e imagens do site
         └── 📁 js/
             ├── script.js             # Interações da página inicial
@@ -232,6 +245,34 @@ Acesse `http://localhost:8000` (ou o endereço indicado).
 - [Documentação Vercel](https://vercel.com/docs)
 
 ## 📝 Histórico de Versões
+
+### v3.2.0 - Segurança, login novo e cartão de demonstração
+**Data:** 2026-12-05
+
+#### 🚀 Adicionado
+- **Cabeçalhos de segurança** no `vercel.json` (CSP, HSTS, X-Frame-Options e outros) e **SRI** nas bibliotecas de CDN
+- **Esqueci minha senha** no login, com modal, validação do e-mail e confirmação simulada
+- **Aviso de ambiente de demonstração** no pagamento, com o cartão de teste já preenchido; qualquer outro número recebe "Use o cartão de demonstração"
+
+#### 🔧 Modificado
+- **Login redesenhado:** painel com foto da marca, perfis em botões, campos com ícones e validação na própria tela
+- **Menu do celular:** botão acessível, submenu "Sobre" que abre e fecha, tecla Esc, link "Galeria" em todas as páginas e "Sair" na página do aluno
+- **Página inicial no celular** sem rolagem lateral; imagem de 3,8 MB convertida para WebP (171 KB)
+- Títulos (`h1`/`h2`) e títulos das abas corrigidos em todas as páginas, `lang="pt-BR"` e descrição para buscadores
+- Login e cadastro sem bibliotecas duplicadas (Bootstrap 5.3.3 em todo o site); Font Awesome 6.7.2 no dashboard
+- Nome do aluno no pagamento e observação do relatório exibidos com `textContent`; campos do cartão com `autocomplete="off"`
+
+#### 🖼️ Antes e depois
+| | |
+|---|---|
+| **Página inicial no celular** | **Menu do celular** |
+| ![Rolagem lateral no celular](docs/atualizacoes/v3.2.0/01-rolagem-lateral-celular.jpg) | ![Menu do celular](docs/atualizacoes/v3.2.0/02-menu-celular.jpg) |
+
+![Login no computador](docs/atualizacoes/v3.2.0/03-login-desktop.jpg)
+![Login no celular](docs/atualizacoes/v3.2.0/04-login-celular.jpg)
+![Esqueci minha senha](docs/atualizacoes/v3.2.0/05-recuperar-senha.jpg)
+![Cabeçalhos de segurança](docs/atualizacoes/v3.2.0/06-cabecalhos-seguranca.jpg)
+![Pagamento com cartão de demonstração](docs/atualizacoes/v3.2.0/07-pagamento-cartao-demo.jpg)
 
 ### v3.1.0 - Área do aluno, dúvidas frequentes e ajustes da avaliação
 **Data:** 2026-12-01

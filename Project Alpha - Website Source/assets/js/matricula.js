@@ -257,6 +257,10 @@ function trocarPeriodo() {
 }
 
 
+// cartões de teste aceitos no protótipo (números públicos de teste das bandeiras Visa e Mastercard);
+// o site não recebe cartão real, então qualquer outro número é recusado
+const CARTOES_DEMO = ['4111111111111111', '5555555555554444'];
+
 function validarNumeroCartao(elem) {
     let numero = elem.value.replace(/\D/g, '');
     if (numero == '')
@@ -276,6 +280,10 @@ function validarNumeroCartao(elem) {
     }
     if (soma % 10 != 0)
         return setValidacao(elem, false, 'Número de cartão inválido. Confira os dígitos.');
+
+    // passou no Luhn: agora só aceita se for um dos cartões de demonstração
+    if (!CARTOES_DEMO.includes(numero))
+        return setValidacao(elem, false, 'Use o cartão de demonstração');
     return setValidacao(elem, true, '');
 }
 
@@ -433,7 +441,8 @@ function novoCadastro() {
 function limparPagamento() {
     for (let id of ['#numeroCartao', '#nomeCartao', '#validadeCartao', '#cvvCartao']) {
         let campo = document.querySelector(id);
-        campo.value = '';
+        // volta ao valor original do HTML: o número de teste reaparece e os outros campos ficam vazios
+        campo.value = campo.defaultValue;
         campo.classList.remove('is-valid', 'is-invalid');
     }
     for (let r of document.querySelectorAll('input[name="formaPagamento"]')) r.checked = false;
