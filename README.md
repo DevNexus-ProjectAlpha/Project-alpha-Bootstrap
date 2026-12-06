@@ -263,16 +263,29 @@ Acesse `http://localhost:8000` (ou o endereço indicado).
 - Nome do aluno no pagamento e observação do relatório exibidos com `textContent`; campos do cartão com `autocomplete="off"`
 
 #### 🖼️ Antes e depois
-| | |
+| Página inicial no celular | Menu do celular |
 |---|---|
-| **Página inicial no celular** | **Menu do celular** |
 | ![Rolagem lateral no celular](docs/atualizacoes/v3.2.0/01-rolagem-lateral-celular.jpg) | ![Menu do celular](docs/atualizacoes/v3.2.0/02-menu-celular.jpg) |
 
-![Login no computador](docs/atualizacoes/v3.2.0/03-login-desktop.jpg)
-![Login no celular](docs/atualizacoes/v3.2.0/04-login-celular.jpg)
-![Esqueci minha senha](docs/atualizacoes/v3.2.0/05-recuperar-senha.jpg)
-![Cabeçalhos de segurança](docs/atualizacoes/v3.2.0/06-cabecalhos-seguranca.jpg)
-![Pagamento com cartão de demonstração](docs/atualizacoes/v3.2.0/07-pagamento-cartao-demo.jpg)
+| Login no computador |
+|---|
+| ![Login no computador](docs/atualizacoes/v3.2.0/03-login-desktop.jpg) |
+
+| Login no celular |
+|---|
+| ![Login no celular](docs/atualizacoes/v3.2.0/04-login-celular.jpg) |
+
+| Esqueci minha senha |
+|---|
+| ![Esqueci minha senha](docs/atualizacoes/v3.2.0/05-recuperar-senha.jpg) |
+
+| Cabeçalhos de segurança |
+|---|
+| ![Cabeçalhos de segurança](docs/atualizacoes/v3.2.0/06-cabecalhos-seguranca.jpg) |
+
+| Pagamento com cartão de demonstração |
+|---|
+| ![Pagamento com cartão de demonstração](docs/atualizacoes/v3.2.0/07-pagamento-cartao-demo.jpg) |
 
 ### v3.1.0 - Área do aluno, dúvidas frequentes e ajustes da avaliação
 **Data:** 2026-12-01
