@@ -310,3 +310,15 @@ $(document).ready(function(){
     }
 
 });
+
+// Olho dos campos de senha: alterna entre mostrar e ocultar o que foi digitado.
+// Usada no cadastro e no login: o botão fica logo depois do campo de senha.
+function alternarSenha(botao) {
+    let campo = botao.previousElementSibling;
+    let mostrar = campo.type == 'password';
+    campo.type = mostrar ? 'text' : 'password';
+    // troca o ícone (olho aberto / riscado) e avisa o leitor de tela do novo estado
+    botao.querySelector('i').className = mostrar ? 'fa-solid fa-eye-slash' : 'fa-solid fa-eye';
+    botao.setAttribute('aria-pressed', mostrar);
+    botao.setAttribute('aria-label', botao.getAttribute('aria-label').replace(mostrar ? 'Mostrar' : 'Ocultar', mostrar ? 'Ocultar' : 'Mostrar'));
+}

@@ -219,6 +219,19 @@
             background: rgba(193,18,31,0.12); color: #fff; font-size: .88rem; line-height: 1.45;
         }
         #modalPagamento .aviso-cartao-demo i { color: #ff4d5a; margin-top: 2px; }
+
+        /* olho para mostrar/ocultar a senha: fica dentro do campo, à direita */
+        .campo-senha { position: relative; }
+        .campo-senha .form-control { padding-right: 2.75rem; }
+        /* com o ícone de válido/inválido do Bootstrap, o ícone vai para a esquerda do olho */
+        .campo-senha .form-control.is-valid,
+        .campo-senha .form-control.is-invalid { padding-right: 4.75rem; background-position: right 2.75rem center; }
+        .btn-ver-senha {
+            position: absolute; top: 0; right: 0;
+            height: calc(1.5em + .75rem + 2px); width: 2.75rem;
+            border: 0; background: transparent; color: rgba(255, 255, 255, .6);
+        }
+        .btn-ver-senha:hover, .btn-ver-senha:focus-visible { color: #fff; }
     </style>
 </head>
 <body>
@@ -466,13 +479,19 @@
                             <h3 class="mt-3">Acesso</h3>
                             <div class="mb-3 col-md-6">
                                 <label class="form-label" for="senha">Senha <span class="text-danger" aria-label="obrigatório">*</span></label>
-                                <input type="password" class="form-control bg-dark text-white border border-secondary" id="senha" value="Alpha@2026" placeholder="Crie uma senha segura" onblur="validarSenha(this)" required>
-                                <div class="invalid-feedback"></div>
+                                <div class="campo-senha">
+                                    <input type="password" class="form-control bg-dark text-white border border-secondary" id="senha" value="Alpha@2026" placeholder="Crie uma senha segura" onblur="validarSenha(this)" required>
+                                    <button type="button" class="btn-ver-senha" onclick="alternarSenha(this)" aria-label="Mostrar senha" aria-pressed="false"><i class="fa-solid fa-eye" aria-hidden="true"></i></button>
+                                    <div class="invalid-feedback"></div>
+                                </div>
                             </div>
                             <div class="mb-3 col-md-6">
                                 <label class="form-label" for="confirmaSenha">Confirmar Senha <span class="text-danger" aria-label="obrigatório">*</span></label>
-                                <input type="password" class="form-control bg-dark text-white border border-secondary" id="confirmaSenha" value="Alpha@2025" placeholder="Repita sua senha" onblur="validarConfSenha(this)" required>
-                                <div class="invalid-feedback"></div>
+                                <div class="campo-senha">
+                                    <input type="password" class="form-control bg-dark text-white border border-secondary" id="confirmaSenha" value="Alpha@2025" placeholder="Repita sua senha" onblur="validarConfSenha(this)" required>
+                                    <button type="button" class="btn-ver-senha" onclick="alternarSenha(this)" aria-label="Mostrar confirmação de senha" aria-pressed="false"><i class="fa-solid fa-eye" aria-hidden="true"></i></button>
+                                    <div class="invalid-feedback"></div>
+                                </div>
                             </div>
                         </div>
 

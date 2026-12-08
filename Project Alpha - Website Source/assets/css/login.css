@@ -262,6 +262,21 @@
 
 .login-input:focus-within > i { color: var(--alpha-red-glow); }
 
+/* olho para mostrar/ocultar a senha, à direita do campo */
+.login-input .form-control[id="senha"] { padding-right: 52px; }
+.login-input .btn-ver-senha {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 52px;
+  height: 52px;
+  border: 0;
+  background: transparent;
+  color: var(--alpha-text-muted);
+}
+.login-input .btn-ver-senha:hover,
+.login-input .btn-ver-senha:focus-visible { color: var(--alpha-white); }
+
 /* Mensagens de validação do Bootstrap no tema escuro */
 /* A mensagem fica fora de .login-input (o ícone não desce); exibida via JS/CSS */
 .login-field.is-invalid .invalid-feedback { display: block; }
