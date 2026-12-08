@@ -340,16 +340,20 @@
                 </div>
                 <div class="card-body">
                     <form id="formCadastro" novalidate>
+                        <!-- Apresentação: o formulário já vem preenchido (aluno de exemplo Rafael Martins Costa)
+                             com 3 erros de propósito para mostrar a validação: e-mail sem ".com",
+                             data de nascimento no futuro e confirmação de senha diferente.
+                             Corrigir: rafael.costa@email.com, nascimento 14/03/2002 e confirmação Alpha@2026. -->
                         <!-- Linha 1: Nome e E-mail -->
                         <div class="row">
                             <div class="mb-3 col-md-6">
                                 <label class="form-label" for="nome">Nome <span class="text-danger" aria-label="obrigatório">*</span></label>
-                                <input type="text" class="form-control bg-dark text-white border border-secondary" id="nome" placeholder="Digite seu nome completo" onblur="validarTexto(this, 2, 'Por favor, digite seu nome e sobrenome completo.')" required>
+                                <input type="text" class="form-control bg-dark text-white border border-secondary" id="nome" value="Rafael Martins Costa" placeholder="Digite seu nome completo" onblur="validarTexto(this, 2, 'Por favor, digite seu nome e sobrenome completo.')" required>
                                 <div class="invalid-feedback"></div>
                             </div>
                             <div class="mb-3 col-md-6">
                                 <label class="form-label" for="email">E-mail <span class="text-danger" aria-label="obrigatório">*</span></label>
-                                <input type="email" class="form-control bg-dark text-white border border-secondary" id="email" placeholder="seuemail@exemplo.com" onblur="validarEmail(this)" required>
+                                <input type="email" class="form-control bg-dark text-white border border-secondary" id="email" value="rafael.costa@email" placeholder="seuemail@exemplo.com" onblur="validarEmail(this)" required>
                                 <div class="invalid-feedback"></div>
                             </div>
                         </div>
@@ -358,12 +362,12 @@
                         <div class="row">
                             <div class="mb-3 col-md-6">
                                 <label class="form-label" for="telefone">Telefone <span class="text-danger" aria-label="obrigatório">*</span></label>
-                                <input type="tel" class="form-control bg-dark text-white border border-secondary" id="telefone" placeholder="(99) 99999-9999" maxlength="15" onkeyup="mascara('(##) #####-####', this, event)" onblur="validarTelefone(this)" required>
+                                <input type="tel" class="form-control bg-dark text-white border border-secondary" id="telefone" value="(18) 99876-5432" placeholder="(99) 99999-9999" maxlength="15" onkeyup="mascara('(##) #####-####', this, event)" onblur="validarTelefone(this)" required>
                                 <div class="invalid-feedback"></div>
                             </div>
                             <div class="mb-3 col-md-6">
                                 <label class="form-label" for="dataNascimento">Data de Nascimento <span class="text-danger" aria-label="obrigatório">*</span></label>
-                                <input type="date" class="form-control bg-dark text-white border border-secondary" id="dataNascimento" placeholder="dd/mm/aaaa" onblur="validarData(this)" required>
+                                <input type="date" class="form-control bg-dark text-white border border-secondary" id="dataNascimento" value="2027-03-14" placeholder="dd/mm/aaaa" onblur="validarData(this)" required>
                                 <div class="invalid-feedback"></div>
                             </div>
                         </div>
@@ -372,14 +376,14 @@
                         <div class="row">
                             <div class="mb-3 col-md-6">
                                 <label class="form-label" for="cpf">CPF <span class="text-danger" aria-label="obrigatório">*</span></label>
-                                <input type="text" class="form-control bg-dark text-white border border-secondary" id="cpf" placeholder="000.000.000-00" maxlength="14" onkeyup="mascara('###.###.###-##', this, event)" onblur="validarCPF(this)" required>
+                                <input type="text" class="form-control bg-dark text-white border border-secondary" id="cpf" value="529.982.247-25" placeholder="000.000.000-00" maxlength="14" onkeyup="mascara('###.###.###-##', this, event)" onblur="validarCPF(this)" required>
                                 <div class="invalid-feedback"></div>
                             </div>
                             <div class="mb-3 col-md-6">
                                 <label class="form-label" for="genero">Gênero <span class="text-danger" aria-label="obrigatório">*</span></label>
                                 <select class="form-select bg-dark text-white border border-secondary" id="genero" onblur="validarPreenchimento(this)" required>
-                                    <option value disabled selected>Selecione...</option>
-                                    <option value="masculino">Masculino</option>
+                                    <option value disabled>Selecione...</option>
+                                    <option value="masculino" selected>Masculino</option>
                                     <option value="feminino">Feminino</option>
                                     <option value="outro">Outro / Prefiro não dizer</option>
                                 </select>
@@ -392,8 +396,8 @@
                             <div class="mb-3 col-md-6">
                                 <label class="form-label" for="estadoCivil">Estado Civil <span class="text-danger" aria-label="obrigatório">*</span></label>
                                 <select class="form-select bg-dark text-white border border-secondary" id="estadoCivil" onblur="validarPreenchimento(this)" required>
-                                    <option value disabled selected>Selecione...</option>
-                                    <option value="solteiro">Solteiro(a)</option>
+                                    <option value disabled>Selecione...</option>
+                                    <option value="solteiro" selected>Solteiro(a)</option>
                                     <option value="casado">Casado(a)</option>
                                     <option value="divorciado">Divorciado(a)</option>
                                     <option value="viuvo">Viúvo(a)</option>
@@ -402,7 +406,7 @@
                             </div>
                             <div class="mb-3 col-md-6">
                                 <label class="form-label" for="altura">Altura (m) <span class="text-danger" aria-label="obrigatório">*</span></label>
-                                <input type="number" step="0.01" class="form-control bg-dark text-white border border-secondary" id="altura" placeholder="Ex: 1,75 m" onkeyup="mAltura(this)" onblur="validarAltura(this)" required>
+                                <input type="number" step="0.01" class="form-control bg-dark text-white border border-secondary" id="altura" value="1.78" placeholder="Ex: 1,75 m" onkeyup="mAltura(this)" onblur="validarAltura(this)" required>
                                 <div class="invalid-feedback"></div>
                             </div>
                         </div>
@@ -425,7 +429,7 @@
                             </div>
                             <div class="mb-3 col-md-6">
                                 <label class="form-label" for="cidade">Cidade <span class="text-danger" aria-label="obrigatório">*</span></label>
-                                <input type="text" class="form-control bg-dark text-white border border-secondary" id="cidade" placeholder="Presidente Prudente" onblur="validarTexto(this, 1, 'Este campo é obrigatório!')" required>
+                                <input type="text" class="form-control bg-dark text-white border border-secondary" id="cidade" value="Presidente Prudente" placeholder="Presidente Prudente" onblur="validarTexto(this, 1, 'Este campo é obrigatório!')" required>
                                 <div class="invalid-feedback"></div>
                             </div>
                         </div>
@@ -435,24 +439,24 @@
                             <h3 class="mt-3">Endereço</h3>
                             <div class="mb-3 col-md-6">
                                 <label class="form-label" for="cep">CEP <span class="text-danger">*</span></label>
-                                <input type="text" class="form-control bg-dark text-white border border-secondary" id="cep" placeholder="00000-000" maxlength="9" inputmode="numeric" onkeyup="mascara('#####-###', this, event)" onblur="validarCEP(this)" required>
+                                <input type="text" class="form-control bg-dark text-white border border-secondary" id="cep" value="19015-000" placeholder="00000-000" maxlength="9" inputmode="numeric" onkeyup="mascara('#####-###', this, event)" onblur="validarCEP(this)" required>
                                 <div class="invalid-feedback"></div>
                             </div>
                             <div class="mb-3 col-md-6">
                                 <label class="form-label" for="bairro">Bairro <span class="text-danger" aria-label="obrigatório">*</span></label>
-                                <input type="text" class="form-control bg-dark text-white border border-secondary" id="bairro" placeholder="Park Imperial" onblur="validarTexto(this, 1, 'Este campo é obrigatório!')" required>
+                                <input type="text" class="form-control bg-dark text-white border border-secondary" id="bairro" value="Centro" placeholder="Park Imperial" onblur="validarTexto(this, 1, 'Este campo é obrigatório!')" required>
                                 <div class="invalid-feedback"></div>
                             </div>
                         </div>
                         <div class="row">
                             <div class="mb-3 col-md-6">
                                 <label class="form-label" for="rua">Rua <span class="text-danger">*</span></label>
-                                <input type="text" class="form-control bg-dark text-white border border-secondary" id="rua" placeholder="Armando Geraldo Imperial" onblur="validarTexto(this, 1, 'Este campo é obrigatório!')" required>
+                                <input type="text" class="form-control bg-dark text-white border border-secondary" id="rua" value="Avenida Washington Luiz" placeholder="Armando Geraldo Imperial" onblur="validarTexto(this, 1, 'Este campo é obrigatório!')" required>
                                 <div class="invalid-feedback"></div>
                             </div>
                             <div class="mb-3 col-md-6">
                                 <label class="form-label" for="numero">Número <span class="text-danger" aria-label="obrigatório">*</span></label>
-                                <input type="number" class="form-control bg-dark text-white border border-secondary" id="numero" placeholder="0000" max="9999" min="1" oninput="if (Number(this.value) > 99999) this.value = 99999;" onblur="validarPreenchimento(this)" required>
+                                <input type="number" class="form-control bg-dark text-white border border-secondary" id="numero" value="850" placeholder="0000" max="9999" min="1" oninput="if (Number(this.value) > 99999) this.value = 99999;" onblur="validarPreenchimento(this)" required>
                                 <div class="invalid-feedback"></div>
                             </div>
                         </div>
@@ -462,12 +466,12 @@
                             <h3 class="mt-3">Acesso</h3>
                             <div class="mb-3 col-md-6">
                                 <label class="form-label" for="senha">Senha <span class="text-danger" aria-label="obrigatório">*</span></label>
-                                <input type="password" class="form-control bg-dark text-white border border-secondary" id="senha" placeholder="Crie uma senha segura" onblur="validarSenha(this)" required>
+                                <input type="password" class="form-control bg-dark text-white border border-secondary" id="senha" value="Alpha@2026" placeholder="Crie uma senha segura" onblur="validarSenha(this)" required>
                                 <div class="invalid-feedback"></div>
                             </div>
                             <div class="mb-3 col-md-6">
                                 <label class="form-label" for="confirmaSenha">Confirmar Senha <span class="text-danger" aria-label="obrigatório">*</span></label>
-                                <input type="password" class="form-control bg-dark text-white border border-secondary" id="confirmaSenha" placeholder="Repita sua senha" onblur="validarConfSenha(this)" required>
+                                <input type="password" class="form-control bg-dark text-white border border-secondary" id="confirmaSenha" value="Alpha@2025" placeholder="Repita sua senha" onblur="validarConfSenha(this)" required>
                                 <div class="invalid-feedback"></div>
                             </div>
                         </div>

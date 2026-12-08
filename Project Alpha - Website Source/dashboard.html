@@ -1051,19 +1051,22 @@
           </div>
 
           <form id="formAvaliacao" novalidate>
+          <!-- Apresentação: já vem preenchido com o aluno Rafael Martins Costa para agendar e depois
+               mostrar a busca ("Rafael") e a ordenação "Mais recentes". O horário 22:00 está fora do
+               funcionamento de propósito, para mostrar a validação: trocar para 18:30. -->
 
           <div class="card-body p-3 d-flex flex-column gap-3">
 
             <div>
               <label for="aluno" class="form-label">Nome do Aluno <span class="req">*</span></label>
-              <input id="aluno" name="aluno" class="form-control" placeholder="Ex.: Ana Clara Lima" maxlength="60" required>
+              <input id="aluno" name="aluno" value="Rafael Martins Costa" class="form-control" placeholder="Ex.: Ana Clara Lima" maxlength="60" required>
               <div class="invalid-feedback" id="fb-aluno">Informe o nome e o sobrenome do aluno.</div>
             </div>
 
             <div>
               <label for="data" class="form-label">Data da Avaliação <span class="req">*</span></label>
               <div class="input-icon">
-                <input id="data" name="data" class="form-control" type="date" required>
+                <input id="data" name="data" value="2027-02-01" class="form-control" type="date" required>
                 <i class="fa-regular fa-calendar"></i>
               </div>
               <div class="invalid-feedback" id="fb-data">Selecione a data da avaliação.</div>
@@ -1072,7 +1075,7 @@
             <div>
               <label for="hora" class="form-label">Horário <span class="req">*</span></label>
               <div class="input-icon">
-                <input id="hora" name="hora" class="form-control" type="time" required>
+                <input id="hora" name="hora" value="22:00" class="form-control" type="time" required>
                 <i class="fa-regular fa-clock"></i>
               </div>
               <div class="invalid-feedback" id="fb-hora">Selecione o horário.</div>
@@ -1082,10 +1085,10 @@
             <div>
               <label for="avaliador" class="form-label">Avaliador Responsável <span class="req">*</span></label>
               <select id="avaliador" name="avaliador" class="form-select" required>
-                <option value="" selected disabled>Selecione</option>
+                <option value="" disabled>Selecione</option>
                 <option>Ana Clara Lima</option>
                 <option>Igor Domingos Marques</option>
-                <option>Igor dos Santos Pereira</option>
+                <option selected>Igor dos Santos Pereira</option>
               </select>
               <div class="invalid-feedback" id="fb-avaliador">Escolha o avaliador responsável.</div>
             </div>
@@ -1093,8 +1096,8 @@
             <div>
               <label for="objetivo" class="form-label">Objetivo Principal <span class="text-danger">*</span></label>
               <select id="objetivo" class="form-select">
-                <option value="" selected disabled>Selecione o objetivo do aluno</option>
-                <option>Hipertrofia</option>
+                <option value="" disabled>Selecione o objetivo do aluno</option>
+                <option selected>Hipertrofia</option>
                 <option>Emagrecimento</option>
                 <option>Condicionamento Físico</option>
                 <option>Performance Esportiva</option>
