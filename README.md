@@ -244,6 +244,38 @@ Acesse `http://localhost:8000` (ou o endereço indicado).
 - [ViaCEP](https://viacep.com.br/)
 - [Documentação Vercel](https://vercel.com/docs)
 
+## 📜 Padrão de Commits
+
+Os commits do projeto seguem os **[Conventional Commits](https://www.conventionalcommits.org/pt-br)** com emoji, conforme o guia **[Padrões de commits](https://github.com/iuricode/padroes-de-commits)**.
+
+```text
+:emoji: tipo(escopo opcional): descrição
+```
+
+Exemplo: `✨ feat(login): recuperação de senha simulada`
+
+- **Título curto** (de preferência até 4 palavras); os detalhes vão na descrição do commit.
+- **Escopo** opcional, indicando a parte do site afetada: `login`, `dashboard`, `planos`, `pagamento`...
+- Mensagens geradas pelo próprio Git, como `Merge pull request #N`, ficam como estão.
+
+| Emoji | Tipo | Quando usar |
+|---|---|---|
+| ✨ `:sparkles:` | `feat` | Novo recurso |
+| 💄 `:lipstick:` | `feat` | Estilização de interface |
+| 🐛 `:bug:` | `fix` | Correção de erro |
+| 📚 `:books:` | `docs` | Documentação (README) |
+| 💡 `:bulb:` | `docs` | Comentários no código |
+| 🔖 `:bookmark:` | `docs` | Nova versão |
+| ⚡ `:zap:` | `perf` | Desempenho (ex.: otimizar imagens) |
+| ♻️ `:recycle:` | `refactor` | Refatoração sem mudar o funcionamento |
+| 🔒️ `:lock:` | `security` | Segurança |
+| 🗃️ `:card_file_box:` | `raw` | Dados e conteúdo (textos, valores, cadastros de exemplo) |
+| 🚚 `:truck:` | `chore` | Mover ou renomear arquivos |
+| 🔧 `:wrench:` | `chore` | Configuração |
+| 🗑️ `:wastebasket:` | `remove` | Remoção de arquivos |
+| 🧹 `:broom:` | `cleanup` | Limpeza de código |
+| 🎉 `:tada:` | `init` | Commit inicial |
+
 ## 📝 Histórico de Versões
 
 ### v3.2.0 - Segurança, login novo e cartão de demonstração
