@@ -451,10 +451,21 @@ function limparPagamento() {
     trocarFormaPagamento();
 }
 
+// campos que vêm preenchidos no HTML para a apresentação (apagados pelo botão Cancelar)
+const CAMPOS_PREENCHIDOS_CADASTRO = ['nome', 'email', 'telefone', 'dataNascimento', 'cpf', 'altura', 'cidade',
+    'cep', 'bairro', 'rua', 'numero', 'senha', 'confirmaSenha'];
+
 // o botão "Limpar" do formulário também limpa o plano e as marcações de erro
 function limparCadastro() {
     // o reset só termina depois deste evento, por isso o setTimeout
     setTimeout(function () {
+        // Os campos vêm preenchidos no HTML (value) para a demonstração, e o reset volta para esses valores.
+        // Aqui apagamos de verdade: cada campo fica vazio e cada select volta para "Selecione...".
+        for (let id of CAMPOS_PREENCHIDOS_CADASTRO)
+            document.querySelector('#' + id).value = '';
+        for (let id of ['genero', 'estadoCivil'])
+            document.querySelector('#' + id).selectedIndex = 0;
+
         for (let campo of document.querySelectorAll('#formCadastro .is-valid, #formCadastro .is-invalid'))
             campo.classList.remove('is-valid', 'is-invalid');
         document.querySelector('#boxAlphaPass').classList.add('d-none');

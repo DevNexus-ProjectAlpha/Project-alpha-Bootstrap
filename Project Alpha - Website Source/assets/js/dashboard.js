@@ -1186,6 +1186,17 @@ function enterNaLinha(event) {
 function limparFormulario() {
     // o reset do formulário apaga os valores; aqui apagamos o estado de validação
     let c = camposLateral();
+
+    // O formulário vem preenchido no HTML (value) para a demonstração, e o reset volta para esses valores.
+    // O reset só termina depois deste evento, por isso o setTimeout: depois dele, apagamos de verdade.
+    setTimeout(function () {
+        c.aluno.value = '';
+        c.data.value = '';
+        c.hora.value = '';
+        c.avaliador.selectedIndex = 0;   // volta para "Selecione"
+        c.objetivo.selectedIndex = 0;    // volta para "Selecione o objetivo do aluno"
+    }, 0);
+
     limparValidacao([c.aluno, c.data, c.hora, c.avaliador, c.objetivo, c.objetivoOutro]);
     c.objetivoOutro.classList.add('d-none');
     document.querySelector('#contObs').textContent = '0';
